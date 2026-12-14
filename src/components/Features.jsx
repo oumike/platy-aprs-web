@@ -26,8 +26,8 @@ const FEATURES = [
   },
   {
     tag: 'Config',
-    title: 'Web configuration',
-    body: 'The device serves its own config page: callsign, Wi-Fi, radio link, beacon, APRS-IS. On first boot it opens a setup access point with a join QR code on screen. An admin password is optional.',
+    title: 'Set up on the device or the web',
+    body: 'Every setting can be changed in the device\'s own Settings menu, or on the config page it serves: callsign, Wi-Fi, radio link, beacon, APRS-IS, iGate, display and more. On first boot it opens a setup access point with a join QR code on screen. An admin password is optional.',
   },
   {
     tag: 'Logging',
