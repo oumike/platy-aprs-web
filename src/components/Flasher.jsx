@@ -152,7 +152,7 @@ export default function Flasher({ product, devices }) {
             Use a recent Chrome, Edge, or Opera on desktop. iOS Safari and
             Firefox don't support Web Serial. On those, download the{' '}
             <span className="kbd">.bin</span> and flash it at 0x0 with{' '}
-            <span className="kbd">esptool.py --chip esp32s3 write_flash 0x0 &lt;file&gt;</span>.
+            <span className="kbd">esptool.py write_flash 0x0 &lt;file&gt;</span>.
           </div>
         )}
         <div className="panel flasher">

@@ -7,10 +7,10 @@ export default function Hero() {
     <section id="top" className="hero">
       <div className="container hero-inner">
         <div className="hero-copy">
-          <p className="eyebrow">ESP32-S3 · APRS · BLE KISS · LoRa</p>
-          <h1>APRS firmware for ESP32-S3 handhelds</h1>
+          <p className="eyebrow">ESP32-S3 · ESP32-P4 · APRS · BLE KISS · LoRa</p>
+          <h1>APRS firmware for ESP32 handhelds</h1>
           <p className="lede">
-            Platy APRS runs on handheld ESP32-S3 boards. It connects to a
+            Platy APRS runs on handheld ESP32-S3 and ESP32-P4 boards. It connects to a
             Bluetooth KISS TNC or radio, or uses the board's own LoRa radio. You
             can beacon, send messages, see stations on a map, and gate to
             APRS-IS from the device or from its web page.

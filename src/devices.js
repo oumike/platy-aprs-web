@@ -76,4 +76,13 @@ export const DEVICES = [
     link: 'https://lilygo.cc/products/t-deck-pro',
     image: withBase('/devices/tdeck-pro.jpg'),
   },
+  {
+    env: 'tab5',
+    buy: { seller: 'M5Stack', href: 'https://shop.m5stack.com/products/m5stack-tab5-iot-development-kit-esp32-p4' },
+    name: 'M5Stack Tab5',
+    chip: 'ESP32-P4',
+    desc: '5″ 1280×720 touch screen that turns to match how it is held, optional Tab5 Keyboard, microSD. No LoRa radio or GPS: an APRS-IS station over Wi-Fi that reaches RF through a Bluetooth or TCP KISS TNC.',
+    link: 'https://docs.m5stack.com/en/core/Tab5',
+    image: withBase('/devices/tab5.jpg'),
+  },
 ]
