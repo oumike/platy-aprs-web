@@ -1,4 +1,22 @@
+import { useEffect, useState } from 'react'
+import { releaseCatalog, latestDebUrl, REPO } from '../firmware.js'
+
+// The newest .deb, for boards that install one instead of being flashed.
+function useLatestDeb(enabled) {
+  const [deb, setDeb] = useState(null)
+  useEffect(() => {
+    if (!enabled) return
+    let cancelled = false
+    releaseCatalog()
+      .then(c => { if (!cancelled) setDeb(latestDebUrl(c)) })
+      .catch(() => {})
+    return () => { cancelled = true }
+  }, [enabled])
+  return deb
+}
+
 export default function Devices({ devices, title, intro }) {
+  const deb = useLatestDeb(devices.some(d => d.deb))
   return (
     <section id="devices">
       <div className="container">
@@ -24,6 +42,15 @@ export default function Devices({ devices, title, intro }) {
               {d.desc && <p>{d.desc}</p>}
               <p className="device-foot">
                 {d.chip && <span className="device-chip">{d.chip}</span>}
+                {d.deb && (
+                  <a
+                    className="device-buy"
+                    href={deb ? deb.href : `https://github.com/${REPO}/releases/latest`}
+                    {...(deb ? { download: '' } : { target: '_blank', rel: 'noreferrer' })}
+                  >
+                    {deb ? `Download .deb (${deb.tag})` : 'Download .deb'} <span aria-hidden="true">↓</span>
+                  </a>
+                )}
                 {d.buy && (
                   <a
                     className="device-buy"

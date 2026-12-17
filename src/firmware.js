@@ -27,6 +27,22 @@ export const PLATY_FIRMWARE = {
   fallbackVersion: FIRMWARE_VERSION,
 }
 
+// The CardputerZero .deb attached to each release (linux/build.sh --deb).
+export const debAssetName = (tag) => `platy-aprs-cardputer-zero-${tag}_arm64.deb`
+
+// Direct download of the newest stable release's .deb, or null when no
+// release has one. A plain link, so no proxy: the browser downloads it.
+export function latestDebUrl(catalog, repo = REPO) {
+  if (!Array.isArray(catalog)) return null
+  const rel = catalog.find(r => r && !r.prerelease && Array.isArray(r.assetNames)
+    && r.assetNames.includes(debAssetName(r.tag)))
+  if (!rel) return null
+  return {
+    tag: rel.tag,
+    href: `https://github.com/${repo}/releases/download/${encodeURIComponent(rel.tag)}/${debAssetName(rel.tag)}`,
+  }
+}
+
 export function firmwareUrl(product, env, version, assetName = product.assetName) {
   return `${product.proxyBase}/${version}/${assetName(env, version)}`
 }
@@ -65,8 +81,20 @@ export function manifestDataUrl(product, device, version) {
 
 // Fetch all GitHub releases (paginated) and return an ordered catalog:
 // [{ tag, assetNames, notes, url, prerelease } ...], newest first. Drafts are
-// skipped. An empty list is an answer, not a failure.
-export async function releaseCatalog(repo = REPO) {
+// skipped. An empty list is an answer, not a failure. One fetch per page
+// load, shared by the flasher and the device list; a failure is not cached.
+const catalogCache = new Map()
+export function releaseCatalog(repo = REPO) {
+  if (!catalogCache.has(repo)) {
+    catalogCache.set(repo, fetchCatalog(repo).catch(err => {
+      catalogCache.delete(repo)
+      throw err
+    }))
+  }
+  return catalogCache.get(repo)
+}
+
+async function fetchCatalog(repo) {
   const perPage = 100
   const maxPages = 10
   const out = []

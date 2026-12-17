@@ -10,7 +10,7 @@ import Docs from './components/Docs.jsx'
 import Nav from './components/Nav.jsx'
 import Footer from './components/Footer.jsx'
 import AI from './components/AI.jsx'
-import { DEVICES } from './devices.js'
+import { DEVICES, FLASHABLE } from './devices.js'
 import { PLATY_FIRMWARE } from './firmware.js'
 import { CAN_FLASH } from './platform.js'
 
@@ -46,10 +46,10 @@ export default function App() {
           devices={DEVICES}
           title="Supported boards"
           intro={CAN_FLASH
-            ? 'Each board is its own PlatformIO env in the same source tree. Pick yours in the flasher and it writes the matching image.'
-            : 'Each board is its own PlatformIO env in the same source tree. Open this page on a desktop browser to flash one.'}
+            ? 'Each board is its own PlatformIO env in the same source tree. Pick yours in the flasher and it writes the matching image. The CardputerZero runs a Linux app instead: download its .deb below.'
+            : 'Each board is its own PlatformIO env in the same source tree. Open this page on a desktop browser to flash one. The CardputerZero runs a Linux app instead: download its .deb below.'}
         />
-        {CAN_FLASH && <Flasher product={PLATY_FIRMWARE} devices={DEVICES} />}
+        {CAN_FLASH && <Flasher product={PLATY_FIRMWARE} devices={FLASHABLE} />}
         <Docs />
         <AI />
       </main>

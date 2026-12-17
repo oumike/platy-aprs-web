@@ -1,6 +1,8 @@
 // Single source of truth for hardware targets. Used by both the Devices section
 // (info display) and the Flasher (manifest selection). `env` is the PlatformIO
 // env name in oumike/platy-aprs, which is also the release asset's board name.
+// A board with `deb: true` is a Linux app, not firmware: it is offered as a
+// direct .deb download and left out of the flasher.
 import { withBase } from './basePath'
 
 export const DEVICES = [
@@ -85,4 +87,15 @@ export const DEVICES = [
     link: 'https://docs.m5stack.com/en/core/Tab5',
     image: withBase('/devices/tab5.jpg'),
   },
+  {
+    env: 'cardputer-zero',
+    deb: true,
+    name: 'M5Stack CardputerZero',
+    chip: 'Linux · arm64',
+    desc: 'Runs Platy APRS as a Linux app: the LCD app on its screen and keyboard, plus a desktop app. LoRa APRS through the Cap LoRa-1262, or APRS-IS, a Bluetooth or TCP KISS TNC. Install the .deb from the CardputerZero App Store or download it here.',
+    link: 'https://github.com/oumike/platy-aprs/blob/main/docs/CARDPUTER_ZERO.md',
+  },
 ]
+
+// Boards the browser flasher can write.
+export const FLASHABLE = DEVICES.filter(d => !d.deb)
