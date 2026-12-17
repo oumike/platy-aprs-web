@@ -557,13 +557,14 @@ section[id]:focus { outline: none; }
 
 .flasher-version-row {
   display: flex;
+  flex-wrap: wrap;
   gap: 8px;
   width: 100%;
 }
 
+/* Never narrower than its tag: the buttons wrap to the next line instead. */
 .flasher-version-row select {
-  flex: 1 1 auto;
-  min-width: 0;
+  flex: 1 0 auto;
 }
 
 .flasher-row-btn {
@@ -578,6 +579,7 @@ section[id]:focus { outline: none; }
   font-family: var(--font-mono);
   font-size: 0.78rem;
   padding: 0 11px;
+  min-height: 44px;
   white-space: nowrap;
   text-decoration: none;
   border-bottom: 0;
