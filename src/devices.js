@@ -34,13 +34,16 @@ export const DEVICES = [
   },
   {
     env: 'mesh-deck',
-    name: 'Attaky Mesh Deck',
+    name: 'Attaky Mesh Deck/Pager',
     chip: 'ESP32-S3',
-    desc: 'SX1262 LoRa, 2.0″ 320×240 touch display, 48-key keyboard module, D-pad, ATGM336H GPS. No microSD, so no offline map tiles, packet log or SD backups.',
+    desc: 'SX1262 LoRa, 2.0″ 320×240 touch display, 48-key keyboard module, D-pad, ATGM336H GPS. With a LoRa Pager or Pager 1W: microSD, buzzer and vibration.',
     link: 'https://github.com/Attaky-Module',
     image: withBase('/devices/mesh-deck.jpg'),
     // A reset straight out of download mode can hang this board.
     flashNote: 'After flashing, power-cycle the Mesh Deck to boot it; it can hang on the reset that follows the flash.',
+    // Shown under the flasher when this board is picked; `id` names the modal
+    // it opens (Flasher.jsx DOCS).
+    docs: { lead: 'Fitting a LoRa Pager or Pager 1W?', label: 'Mesh Deck LoRa Modules', id: 'mesh-deck-modules' },
   },
   {
     env: 'crowpanel-35',
