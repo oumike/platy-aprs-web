@@ -180,11 +180,16 @@ section[id]:focus { outline: none; }
   font-size: 0.68rem;
   text-transform: uppercase;
   letter-spacing: 0.14em;
+  font-weight: 600;
   padding: 3px 9px;
   border-radius: 999px;
-  background: var(--select-bg);
-  color: var(--accent);
+  background: var(--accent);
+  color: var(--text-on-accent);
   margin-bottom: 14px;
+}
+:root[data-mode='dark'] .tag {
+  background: #000;
+  color: var(--accent);
 }
 
 .notice {
@@ -206,7 +211,7 @@ section[id]:focus { outline: none; }
   border: 1px solid var(--accent);
   font-family: var(--font-mono);
   font-size: 0.88rem;
-  font-weight: 500;
+  font-weight: 600;
   letter-spacing: -0.01em;
   transition: transform .08s ease, opacity .15s ease;
 }
@@ -214,12 +219,33 @@ section[id]:focus { outline: none; }
 .btn:active { transform: translateY(1px); }
 .btn[disabled] { opacity: 0.55; cursor: default; }
 
-.btn-ghost {
-  background: transparent;
-  color: var(--text-main);
-  border-color: var(--divider-hi);
+/* Pills: orange with black text in light mode, black with orange text in dark. */
+:root[data-mode='dark'] .btn,
+:root[data-mode='dark'] .mode-toggle button[aria-pressed="true"],
+:root[data-mode='dark'] .flasher-notes-modal-close {
+  background: #000;
+  color: var(--accent);
 }
-.btn-ghost:hover { border-bottom-color: var(--divider-hi); }
+.tag,
+.btn,
+.mode-toggle button,
+.flasher-notes-modal-close {
+  border: 1px solid transparent;
+}
+.tag,
+.btn,
+.btn:hover,
+.mode-toggle button[aria-pressed="true"],
+.flasher-notes-modal-close {
+  border-color: rgba(0, 0, 0, 0.3);
+}
+:root[data-mode='dark'] .tag,
+:root[data-mode='dark'] .btn,
+:root[data-mode='dark'] .btn:hover,
+:root[data-mode='dark'] .mode-toggle button[aria-pressed="true"],
+:root[data-mode='dark'] .flasher-notes-modal-close {
+  border-color: var(--accent);
+}
 
 .mode-toggle {
   display: inline-flex;
@@ -234,6 +260,7 @@ section[id]:focus { outline: none; }
   border-radius: 999px;
   font-family: var(--font-mono);
   font-size: 0.78rem;
+  font-weight: 600;
   color: var(--text-dim);
 }
 .mode-toggle button[aria-pressed="true"] {
@@ -643,17 +670,18 @@ section[id]:focus { outline: none; }
 }
 
 .flasher-notes-modal-close {
-  border: 1px solid var(--divider-hi);
+  border: 1px solid var(--accent);
   border-radius: 999px;
-  background: var(--panel-alt);
-  color: var(--text-main);
+  background: var(--accent);
+  color: var(--text-on-accent);
   font-family: var(--font-mono);
   font-size: 0.78rem;
+  font-weight: 600;
   padding: 7px 14px;
 }
 
 .flasher-notes-modal-close:hover {
-  background: var(--select-bg);
+  opacity: 0.9;
 }
 
 .flasher-notes-modal-body {

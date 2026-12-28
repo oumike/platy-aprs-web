@@ -1,50 +1,50 @@
 // Site palette. platy-aprs has no theme picker on the device — its LVGL UI
-// uses one fixed set of colors (src/ui/ui.cpp) — so the dark palette is those
-// colors, and light is a daylight counterpart with the same blue accent.
+// uses one fixed set of colors (src/ui/ui.cpp) — so the dark and light palettes
+// are those colors (warm brown/orange dark, grey light, orange accent).
 //
 // The keys are the CSS custom properties styles.css (shared with
 // camillia-mt-web) is written against; applyTheme() writes them on <html>.
 
 const DARK = {
-  bgMain:      '#12161b',
-  statusTop:   '#161b21',
-  statusBg:    '#1b2027',
-  panelBg:     '#1b2027',
-  panelAlt:    '#2a313b',
-  panelStrong: '#2c3b4d',
-  tabActive:   '#3fa7ff',
-  tabUnread:   '#ffb300',
-  tabIdle:     '#20262e',
-  divider:     '#262d36',
-  dividerHi:   '#33506e',
-  inputBg:     '#2a313b',
-  inputTop:    '#232931',
-  accent:      '#3fa7ff',
-  textMain:    '#f3f6fa',
+  bgMain:      '#2f2519',
+  statusTop:   '#352b1f',
+  statusBg:    '#3a3026',
+  panelBg:     '#4a3f35',
+  panelAlt:    '#3a3026',
+  panelStrong: '#6e5e50',
+  tabActive:   '#ff9a2e',
+  tabUnread:   '#ffb347',
+  tabIdle:     '#3a3026',
+  divider:     '#4a3f35',
+  dividerHi:   '#6e5e50',
+  inputBg:     '#3a3026',
+  inputTop:    '#352b1f',
+  accent:      '#d96c00',
+  textMain:    '#ede6df',
   textDim:     '#9aa4b2',
-  textOnAccent:'#080d14',
-  selectBg:    '#2e3f53',
+  textOnAccent:'#000000',
+  selectBg:    '#6e5e50',
 }
 
 const LIGHT = {
-  bgMain:      '#f2f5f8',
-  statusTop:   '#f8fafc',
-  statusBg:    '#e6ebf1',
-  panelBg:     '#ffffff',
-  panelAlt:    '#e6ebf1',
-  panelStrong: '#d6e4f3',
-  tabActive:   '#1565c0',
-  tabUnread:   '#b07a00',
-  tabIdle:     '#dde3ea',
-  divider:     '#d3dae2',
-  dividerHi:   '#9bbbe0',
-  inputBg:     '#e6ebf1',
-  inputTop:    '#eef2f6',
-  accent:      '#1565c0',
+  bgMain:      '#dde0e4',
+  statusTop:   '#e8eaee',
+  statusBg:    '#c6ccd3',
+  panelBg:     '#eef0f3',
+  panelAlt:    '#c6ccd3',
+  panelStrong: '#b5bcc5',
+  tabActive:   '#d96c00',
+  tabUnread:   '#c77700',
+  tabIdle:     '#c6ccd3',
+  divider:     '#b5bcc5',
+  dividerHi:   '#9aa0a8',
+  inputBg:     '#c6ccd3',
+  inputTop:    '#e8eaee',
+  accent:      '#d96c00',
   textMain:    '#1e242c',
-  textDim:     '#5e6876',
-  textOnAccent:'#ffffff',
-  selectBg:    '#d6e4f3',
+  textDim:     '#5f6b7a',
+  textOnAccent:'#000000',
+  selectBg:    '#b5bcc5',
 }
 
 export function applyTheme(rootEl, mode) {
